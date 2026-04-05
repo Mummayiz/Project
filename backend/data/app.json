@@ -1,0 +1,45 @@
+{
+  "users": [],
+  "messages": [
+    {
+      "id": 1,
+      "role": "user",
+      "content": "Build me a 7-day routine for better focus.",
+      "created_at": "2026-03-13T04:54:52.166Z"
+    },
+    {
+      "id": 2,
+      "role": "assistant",
+      "content": "Demo response: Here's a quick routine idea — 1) 10-minute plan, 2) 2 focus blocks of 45 minutes, 3) short reflection at the end. Ask me to customize for your day.",
+      "created_at": "2026-03-13T04:54:52.168Z"
+    },
+    {
+      "id": 3,
+      "role": "user",
+      "content": "Suggest 3 habit tweaks to improve sleep.",
+      "created_at": "2026-03-13T04:54:58.243Z"
+    },
+    {
+      "id": 4,
+      "role": "assistant",
+      "content": "Demo response: Here's a quick routine idea — 1) 10-minute plan, 2) 2 focus blocks of 45 minutes, 3) short reflection at the end. Ask me to customize for your day.",
+      "created_at": "2026-03-13T04:54:58.247Z"
+    },
+    {
+      "id": 5,
+      "role": "user",
+      "content": "Summarize my week and identify a bottleneck.",
+      "created_at": "2026-03-13T04:55:00.320Z"
+    },
+    {
+      "id": 6,
+      "role": "assistant",
+      "content": "Demo response: Here's a quick routine idea — 1) 10-minute plan, 2) 2 focus blocks of 45 minutes, 3) short reflection at the end. Ask me to customize for your day.",
+      "created_at": "2026-03-13T04:55:00.323Z"
+    }
+  ],
+  "counters": {
+    "users": 0,
+    "messages": 6
+  }
+}

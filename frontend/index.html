@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Routine Command</title>
+    <meta
+      name="description"
+      content="A full-stack routine coach workspace with chat, tasks, journaling, finance tracking, and analytics."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy reveal">
+          <div class="eyebrow">Final year project · full stack deployment</div>
+          <h1>Routine Command</h1>
+          <p class="hero-text">
+            One live workspace for coaching, planning, reflection, and personal
+            analytics. Sign in to work with the backend that is already running
+            behind this interface.
+          </p>
+          <div class="hero-actions">
+            <button class="primary-button" data-jump="workspace">Open workspace</button>
+            <a class="secondary-link" href="/api/health">API health</a>
+          </div>
+          <div class="hero-strip">
+            <div>
+              <span class="strip-label">Coach</span>
+              <strong>AI-backed routine guidance</strong>
+            </div>
+            <div>
+              <span class="strip-label">Planner</span>
+              <strong>Tasks, journal, and expenses</strong>
+            </div>
+            <div>
+              <span class="strip-label">Analytics</span>
+              <strong>Behavior and productivity trends</strong>
+            </div>
+          </div>
+        </div>
+
+        <section class="auth-panel reveal delay-1" aria-labelledby="auth-title">
+          <div class="auth-head">
+            <p class="panel-kicker">Secure entry</p>
+            <h2 id="auth-title">Join or continue</h2>
+          </div>
+          <div class="auth-toggle" role="tablist" aria-label="Authentication">
+            <button class="auth-tab is-active" data-auth-view="login" type="button">Login</button>
+            <button class="auth-tab" data-auth-view="register" type="button">Register</button>
+          </div>
+
+          <form id="login-form" class="auth-form">
+            <label>
+              <span>Username or email</span>
+              <input name="identity" type="text" placeholder="you@example.com" required />
+            </label>
+            <label>
+              <span>Password</span>
+              <input name="password" type="password" placeholder="Enter password" required />
+            </label>
+            <button class="primary-button full-width" type="submit">Login</button>
+          </form>
+
+          <form id="register-form" class="auth-form is-hidden">
+            <label>
+              <span>Username</span>
+              <input name="username" type="text" placeholder="Choose a username" required />
+            </label>
+            <label>
+              <span>Email</span>
+              <input name="email" type="email" placeholder="you@example.com" required />
+            </label>
+            <label>
+              <span>Password</span>
+              <input name="password" type="password" placeholder="Create a password" required />
+            </label>
+            <button class="primary-button full-width" type="submit">Create account</button>
+          </form>
+
+          <p id="auth-feedback" class="feedback-text" aria-live="polite"></p>
+        </section>
+      </header>
+
+      <main id="workspace" class="workspace">
+        <section class="workspace-bar reveal delay-2">
+          <div>
+            <p class="panel-kicker">Workspace</p>
+            <h2 id="workspace-title">Sign in to load your workspace</h2>
+          </div>
+          <div class="workspace-actions">
+            <div id="session-pill" class="session-pill">Guest mode</div>
+            <button id="refresh-button" class="ghost-button" type="button">Refresh data</button>
+            <button id="logout-button" class="ghost-button" type="button">Logout</button>
+          </div>
+        </section>
+
+        <nav class="tab-rail reveal delay-2" aria-label="Sections">
+          <button class="tab-chip is-active" data-tab="overview" type="button">Overview</button>
+          <button class="tab-chip" data-tab="coach" type="button">Coach</button>
+          <button class="tab-chip" data-tab="tasks" type="button">Tasks</button>
+          <button class="tab-chip" data-tab="journal" type="button">Journal</button>
+          <button class="tab-chip" data-tab="finance" type="button">Finance</button>
+          <button class="tab-chip" data-tab="admin" type="button">Admin</button>
+        </nav>
+
+        <p id="global-feedback" class="global-feedback" aria-live="polite"></p>
+
+        <section class="view-panel is-active" data-view="overview">
+          <div class="section-grid overview-grid">
+            <section class="surface stat-surface">
+              <div class="surface-head">
+                <p class="panel-kicker">Live summary</p>
+                <h3>Personal dashboard</h3>
+              </div>
+              <div id="stats-grid" class="stats-grid"></div>
+            </section>
+
+            <section class="surface insight-surface">
+              <div class="surface-head">
+                <p class="panel-kicker">Behavior signal</p>
+                <h3>Weekly pulse</h3>
+              </div>
+              <div id="trend-chart" class="trend-chart"></div>
+            </section>
+          </div>
+
+          <div class="section-grid secondary-grid">
+            <section class="surface">
+              <div class="surface-head">
+                <p class="panel-kicker">Insight</p>
+                <h3>Pattern note</h3>
+              </div>
+              <div id="insight-copy" class="insight-copy"></div>
+            </section>
+
+            <section class="surface">
+              <div class="surface-head">
+                <p class="panel-kicker">Risk trend</p>
+                <h3>Four-week load view</h3>
+              </div>
+              <div id="risk-chart" class="risk-chart"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view-panel" data-view="coach">
+          <div class="section-grid coach-grid">
+            <section class="surface">
+              <div class="surface-head">
+                <p class="panel-kicker">Conversation</p>
+                <h3>Routine coach</h3>
+              </div>
+              <div id="chat-history" class="chat-history"></div>
+            </section>
+
+            <section class="surface">
+              <div class="surface-head">
+                <p class="panel-kicker">Prompt</p>
+                <h3>Ask for a plan</h3>
+              </div>
+              <form id="chat-form" class="stack-form">
+                <label>
+                  <span>Message</span>
+                  <textarea
+                    name="message"
+                    rows="6"
+                    placeholder="Example: Plan a focused study day with breaks and an evening review."
+                    required
+                  ></textarea>
+                </label>
+                <button class="primary-button" type="submit">Send to coach</button>
+              </form>
+            </section>
+          </div>
+        </section>
+
+        <section class="view-panel" data-view="tasks">
+          <div class="section-grid task-grid">
+            <section class="surface">
+              <div class="surface-head">
+                <p class="panel-kicker">Planner</p>
+                <h3>Task queue</h3>
+              </div>
+              <div id="task-list" class="task-list"></div>
+            </section>
+
+            <section class="surface">
+              <div class="surface-head">
+                <p class="panel-kicker">Create</p>
+                <h3>Add a task</h3>
+              </div>
+              <form id="task-form" class="stack-form">
+                <label>
+                  <span>Task title</span>
+                  <input name="title" type="text" placeholder="Finish database chapter" required />
+                </label>
+                <div class="inline-fields">
+                  <label>
+                    <span>Status</span>
+                    <select name="status">
+                      <option value="pending">Pending</option>
+                      <option value="incomplete">Incomplete</option>
+                      <option value="completed">Completed</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>Priority</span>
+                    <select name="priority">
+                      <option value="low">Low</option>
+                      <option value="medium" selected>Medium</option>
+                      <option value="high">High</option>
+                    </select>
+                  </label>
+                </div>
+                <label>
+                  <span>Estimate in minutes</span>
+                  <input name="estimateMinutes" type="number" min="0" step="5" placeholder="45" />
+                </label>
+                <button class="primary-button" type="submit">Create task</button>
+              </form>
+            </section>
+          </div>
+        </section>
+
+        <section class="view-panel" data-view="journal">
+          <div class="section-grid journal-grid">
+            <section class="surface">
+              <div class="surface-head">
+                <p class="panel-kicker">Reflection</p>
+                <h3>Journal stream</h3>
+              </div>
+              <div id="journal-list" class="journal-list"></div>
+            </section>
+
+            <section class="surface">
+              <div class="surface-head">
+                <p class="panel-kicker">Entry</p>
+                <h3>Capture the day</h3>
+              </div>
+              <form id="journal-form" class="stack-form">
+                <label>
+                  <span>How did today feel?</span>
+                  <textarea
+                    name="content"
+                    rows="7"
+                    placeholder="Write a quick reflection on progress, focus, or mood."
+                    required
+                  ></textarea>
+                </label>
+                <label>
+                  <span>Mood (1-10)</span>
+                  <input name="mood" type="number" min="1" max="10" placeholder="7" />
+                </label>
+                <button class="primary-button" type="submit">Save entry</button>
+              </form>
+            </section>
+          </div>
+        </section>
+
+        <section class="view-panel" data-view="finance">
+          <div class="section-grid finance-grid">
+            <section class="surface">
+              <div class="surface-head">
+                <p class="panel-kicker">Tracker</p>
+                <h3>Expense ledger</h3>
+              </div>
+              <div id="expense-summary" class="expense-summary"></div>
+              <div id="expense-list" class="expense-list"></div>
+            </section>
+
+            <section class="surface">
+              <div class="surface-head">
+                <p class="panel-kicker">Add record</p>
+                <h3>New expense</h3>
+              </div>
+              <form id="expense-form" class="stack-form">
+                <div class="inline-fields">
+                  <label>
+                    <span>Amount</span>
+                    <input name="amount" type="number" min="0" step="0.01" placeholder="250" required />
+                  </label>
+                  <label>
+                    <span>Category</span>
+                    <input name="category" type="text" placeholder="Books" required />
+                  </label>
+                </div>
+                <label>
+                  <span>Note</span>
+                  <textarea name="note" rows="5" placeholder="Optional note about this expense"></textarea>
+                </label>
+                <button class="primary-button" type="submit">Add expense</button>
+              </form>
+            </section>
+          </div>
+        </section>
+
+        <section class="view-panel" data-view="admin">
+          <div class="section-grid admin-grid">
+            <section class="surface">
+              <div class="surface-head">
+                <p class="panel-kicker">Admin entry</p>
+                <h3>Analytics access</h3>
+              </div>
+              <form id="admin-form" class="stack-form">
+                <label>
+                  <span>Admin username</span>
+                  <input name="username" type="text" placeholder="admin username" required />
+                </label>
+                <label>
+                  <span>Password</span>
+                  <input name="password" type="password" placeholder="password" required />
+                </label>
+                <button class="primary-button" type="submit">Unlock admin view</button>
+              </form>
+              <p class="subdued-note">
+                This section only works if your database already has an admin user.
+              </p>
+            </section>
+
+            <section class="surface">
+              <div class="surface-head">
+                <p class="panel-kicker">Overview</p>
+                <h3>Admin metrics</h3>
+              </div>
+              <div id="admin-stats" class="stats-grid"></div>
+              <div id="admin-series" class="trend-chart compact-chart"></div>
+            </section>
+
+            <section class="surface admin-users-surface">
+              <div class="surface-head">
+                <p class="panel-kicker">Users</p>
+                <h3>Recent user list</h3>
+              </div>
+              <div id="admin-users" class="table-stack"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

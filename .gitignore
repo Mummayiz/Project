@@ -1,0 +1,9 @@
+node_modules/
+backend/node_modules/
+backend/.env
+.vercel/
+.vscode/
+.local-server.pid
+local-server.out.log
+local-server.err.log
+~$oject Title.docx
