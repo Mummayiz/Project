@@ -1,3 +1,5 @@
 node_modules/
 .env
 /data/app.db
+/data/app.json
+/data/exports/
